@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>deadlineku.co — Jasa Edit Video</title>
+  <meta name="description" content="Pesan jasa edit video sesuai kebutuhan. Hitung estimasi harga secara real-time dan kirim detail pesanan dengan mudah.">
+  <meta name="theme-color" content="#635bff">
+  <style>
+    :root {
+      --bg: #f5f6fa;
+      --card: #ffffff;
+      --text: #171927;
+      --muted: #71758a;
+      --primary: #635bff;
+      --primary-soft: #eeedff;
+      --border: #e5e7ef;
+      --success: #16825d;
+      --danger: #d84d60;
+      --shadow: 0 12px 35px rgba(27, 29, 54, .07);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--bg);
+      font: 15px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .topbar {
+      height: 68px;
+      border-bottom: 1px solid rgba(229, 231, 239, .9);
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner, main, .hero-inner {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 850; font-size: 20px; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      display: grid; place-items: center;
+      color: white; background: var(--primary);
+      box-shadow: 0 7px 18px rgba(99,91,255,.25);
+    }
+    .brand-mark::before { content: ""; width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 9px solid white; margin-left: 3px; }
+    .top-actions { display: flex; gap: 10px; align-items: center; }
+    .online { color: var(--muted); font-size: 13px; display: flex; align-items: center; gap: 7px; }
+    .online::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #31bb79; box-shadow: 0 0 0 4px #e7f7ef; }
+    .hero {
+      background:
+        radial-gradient(circle at 82% 20%, rgba(99,91,255,.10), transparent 22%),
+        linear-gradient(135deg, #fff 0%, #fafaff 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-inner { padding: 38px 0 32px; display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+    .hero h1 { margin: 6px 0 8px; font-size: clamp(28px, 5vw, 44px); line-height: 1.12; letter-spacing: -.035em; max-width: 650px; }
+    .hero p { margin: 0; color: var(--muted); max-width: 620px; font-size: 16px; }
+    .eyebrow { color: var(--primary); font-weight: 800; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+    .trust { display: flex; gap: 14px; padding-bottom: 4px; }
+    .trust div { min-width: 112px; border-left: 1px solid var(--border); padding-left: 14px; }
+    .trust b { display: block; font-size: 18px; }
+    .trust span { color: var(--muted); font-size: 12px; }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 350px;
+      gap: 18px;
+      align-items: start;
+      padding: 24px 0 60px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 18px rgba(27,29,54,.025);
+    }
+    .card h2 { font-size: 16px; margin: 0 0 14px; display: flex; align-items: center; }
+    .step {
+      width: 28px; height: 28px; border-radius: 9px;
+      display: inline-grid; place-items: center;
+      margin-right: 9px; color: var(--primary);
+      background: var(--primary-soft); font-size: 13px;
+    }
+    .opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    #types { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .opt {
+      min-height: 82px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      display: block;
+      transition: .18s ease;
+      position: relative;
+    }
+    .opt:hover { border-color: #bbb6ff; transform: translateY(-1px); }
+    .opt:has(input:checked) { border-color: var(--primary); background: #f8f7ff; box-shadow: inset 0 0 0 1px var(--primary); }
+    .opt:has(input:checked)::after {
+      content: "✓"; position: absolute; right: 9px; top: 8px;
+      width: 20px; height: 20px; border-radius: 50%;
+      display: grid; place-items: center;
+      color: white; background: var(--primary); font-size: 12px;
+    }
+    .opt input { position: absolute; opacity: 0; pointer-events: none; }
+    .opt b { display: block; font-size: 14px; padding-right: 22px; }
+    .opt small { color: var(--muted); display: block; margin-top: 4px; line-height: 1.45; }
+    label.field { display: block; color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+    label.field b { color: var(--text); }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="number"], textarea, select {
+      width: 100%;
+      min-height: 46px;
+      margin-top: 5px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #fafbfd;
+      color: var(--text);
+      font: inherit;
+      font-size: 15px;
+      outline: none;
+      transition: .15s ease;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--primary); background: white; box-shadow: 0 0 0 3px rgba(99,91,255,.10); }
+    input[type="range"] { width: 100%; height: 34px; accent-color: var(--primary); }
+    textarea { resize: vertical; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    aside { position: sticky; top: 88px; }
+    .summary-card { box-shadow: var(--shadow); }
+    .summary-head { display: flex; justify-content: space-between; align-items: center; }
+    .summary-head h2 { margin: 0; }
+    .summary-badge { color: var(--success); background: #eaf8f2; border-radius: 20px; padding: 5px 9px; font-size: 11px; font-weight: 800; }
+    .line { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dashed var(--border); padding: 8px 0; font-size: 13px; }
+    .line span:first-child { color: var(--muted); }
+    .line span:last-child { text-align: right; }
+    .total { display: flex; justify-content: space-between; align-items: baseline; margin: 16px 0 4px; font-size: 19px; font-weight: 850; }
+    .total span:last-child { font-size: 23px; color: var(--primary); }
+    .eta { color: var(--success); font-size: 12px; margin-bottom: 12px; }
+    button {
+      width: 100%; min-height: 48px; border: 0; border-radius: 10px;
+      background: var(--primary); color: white;
+      font: 750 15px inherit; cursor: pointer;
+      box-shadow: 0 9px 20px rgba(99,91,255,.20);
+      transition: .16s ease;
+    }
+    button:hover { filter: brightness(.96); transform: translateY(-1px); }
+    button:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+    .err { min-height: 20px; margin: 6px 0; color: var(--danger); font-size: 12px; }
+    #done { display: none; border-color: #bfe8d7; }
+    #done h2 { color: var(--success); }
+    #done p { color: var(--muted); font-size: 13px; }
+    pre { white-space: pre-wrap; margin: 0; background: #f7f8fb; border: 1px solid var(--border); padding: 12px; border-radius: 8px; font-size: 12px; }
+    #bar { display: none; }
+    @media (max-width: 900px) {
+      main { grid-template-columns: 1fr; padding-bottom: 110px; }
+      aside { position: static; }
+      .summary-card { position: static; }
+      .trust { display: none; }
+      #types { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      #bar {
+        display: flex; position: fixed; z-index: 30; left: 0; right: 0; bottom: 0;
+        align-items: center; justify-content: space-between; gap: 12px;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+        background: rgba(255,255,255,.96); border-top: 1px solid var(--border);
+        backdrop-filter: blur(12px);
+      }
+      #bar div small { display: block; color: var(--muted); font-size: 11px; }
+      #bar b { font-size: 18px; }
+      #bar button { width: auto; min-height: 44px; padding: 10px 16px; }
+    }
+    @media (max-width: 560px) {
+      .topbar-inner, main, .hero-inner { width: min(100% - 24px, 1120px); }
+      .topbar { height: 60px; }
+      .online { display: none; }
+      .hero-inner { padding: 28px 0 24px; }
+      .hero h1 { font-size: 30px; }
+      .hero p { font-size: 14px; }
+      main { padding-top: 14px; }
+      .card { padding: 16px; border-radius: 14px; }
+      .opts, #types { grid-template-columns: 1fr 1fr; }
+      .opt { min-height: 90px; }
+      .row { grid-template-columns: 1fr; gap: 0; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark"></span>deadlineku.co</div>
+      <div class="top-actions"><span class="online">Editor tersedia</span></div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">Layanan video editing</div>
+        <h1>Ubah footage mentah jadi video yang menarik</h1>
+        <p>Pilih kebutuhanmu, hitung estimasi biaya secara real-time, lalu kirim pesanan dalam satu halaman.</p>
+      </div>
+      <div class="trust">
+        <div><b>24 jam</b><span>Pengerjaan kilat</span></div>
+        <div><b>2x</b><span>Revisi gratis</span></div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div>
+      <section class="card">
+        <h2><span class="step">1</span>Jenis video</h2>
+        <div class="opts" id="types"></div>
+      </section>
+
+      <section class="card">
+        <h2><span class="step">2</span>Spesifikasi</h2>
+        <label class="field">Durasi video akhir: <b id="durL">3</b> menit
+          <input type="range" id="dur" min="1" max="60" value="3">
+        </label>
+        <div class="row">
+          <label class="field">Jumlah video
+            <input type="number" id="qty" min="1" max="50" value="1">
+          </label>
+          <label class="field">Resolusi
+            <select id="res">
+              <option value="1">Full HD 1080p</option>
+              <option value="1.15">2K</option>
+              <option value="1.4">4K</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">Jumlah revisi
+          <input type="number" id="rev" min="2" max="10" value="2">
+          <small>2 pertama gratis, selanjutnya Rp50.000/revisi</small>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2><span class="step">3</span>Layanan tambahan</h2>
+        <div class="opts" id="addons"></div>
+      </section>
+
+      <section class="card">
+        <h2><span class="step">4</span>Kecepatan pengerjaan</h2>
+        <div class="opts" id="speeds"></div>
+      </section>
+
+      <section class="card">
+        <h2><span class="step">5</span>Data pemesan</h2>
+        <div class="row">
+          <label class="field">Nama
+            <input type="text" id="nm" maxlength="100" autocomplete="name" placeholder="Nama lengkap">
+          </label>
+          <label class="field">WhatsApp
+            <input type="tel" id="wa" maxlength="20" autocomplete="tel" placeholder="08xxxxxxxxxx">
+          </label>
+        </div>
+        <label class="field">Email
+          <input type="email" id="em" maxlength="254" autocomplete="email" placeholder="nama@email.com">
+        </label>
+        <label class="field">Link footage
+          <input type="text" id="lk" maxlength="2048" placeholder="Google Drive / Dropbox">
+        </label>
+        <label class="field">Catatan atau referensi gaya
+          <textarea id="nt" rows="3" maxlength="2000" placeholder="Ceritakan gaya video yang Anda inginkan"></textarea>
+        </label>
+      </section>
+    </div>
+
+    <aside>
+      <section class="card summary-card" id="sum">
+        <div class="summary-head">
+          <h2>Ringkasan biaya</h2>
+          <span class="summary-badge">LIVE ESTIMATE</span>
+        </div>
+        <div id="lines"></div>
+        <div class="total"><span>Total</span><span id="tot">Rp0</span></div>
+        <div class="eta" id="eta"></div>
+        <div class="err" id="err" aria-live="polite"></div>
+        <button id="go">Kirim pesanan</button>
+      </section>
+      <section class="card" id="done">
+        <h2><span class="step">✓</span>Pesanan terkirim</h2>
+        <p>Simpan ringkasan ini. Tim kami akan menghubungi Anda untuk konfirmasi dan pembayaran DP 50%.</p>
+        <pre id="rcp"></pre>
+      </section>
+    </aside>
+  </main>
+
+  <div id="bar">
+    <div><small>Estimasi total</small><b id="tot2">Rp0</b></div>
+    <button type="button" id="seeSum">Lihat rincian</button>
+  </div>
+  <iframe id="sheetsFrame" name="sheetsFrame" title="Konfirmasi pesanan" hidden></iframe>
+
+  <script>
+    const SHEETS_ENDPOINT = "REPLACE_WITH_DEPLOYED_APPS_SCRIPT_URL";
+    const T = [
+      ["Konten sosmed", 25000, "Reels / TikTok"],
+      ["Vlog / YouTube", 50000, "Cut, musik, transisi"],
+      ["Event / Wedding", 75000, "Sinematik"],
+      ["Company profile", 150000, "Narasi & grafis"],
+      ["Video musik", 75000, "Sinkron beat"]
+    ];
+    const A = [
+      ["Subtitle", 10000, "min", "per menit"],
+      ["Motion graphic", 50000, "min", "per menit"],
+      ["Color grading", 50000, "flat", "per video"],
+      ["Thumbnail", 15000, "flat", "per video"]
+    ];
+    const S = [
+      ["Reguler", 1, "3 hari kerja", 3],
+      ["Ekspres", 1.5, "2 hari kerja", 2],
+      ["Kilat", 2, "24 jam", 1]
+    ];
+    const $ = id => document.getElementById(id);
+    const rp = n => "Rp" + Math.round(n).toLocaleString("id-ID");
+
+    $("types").innerHTML = T.map((t,i) =>
+      `<label class="opt"><input type="radio" name="t" value="${i}" ${i===1?"checked":""}><b>${t[0]}</b><small>${rp(t[1])}/menit<br>${t[2]}</small></label>`
+    ).join("");
+    $("addons").innerHTML = A.map((a,i) =>
+      `<label class="opt"><input type="checkbox" name="a" value="${i}"><b>${a[0]}</b><small>${rp(a[1])} ${a[3]}</small></label>`
+    ).join("");
+    $("speeds").innerHTML = S.map((s,i) =>
+      `<label class="opt"><input type="radio" name="s" value="${i}" ${i===0?"checked":""}><b>${s[0]}${s[1]>1?" (×"+s[1]+")":""}</b><small>${s[2]}</small></label>`
+    ).join("");
+
+    let calc = {};
+    function hit() {
+      const t = T[+document.querySelector("[name=t]:checked").value];
+      const s = S[+document.querySelector("[name=s]:checked").value];
+      const d = +$("dur").value;
+      const q = Math.max(1, +$("qty").value || 1);
+      const rs = +$("res").value;
+      const rv = Math.max(2, +$("rev").value || 2);
+      $("durL").textContent = d;
+
+      const lines = [];
+      const base = t[1] * d * q;
+      lines.push([`${t[0]} · ${d} mnt × ${q}`, base]);
+      const resx = base * (rs - 1);
+      if (resx > 0) lines.push(["Biaya resolusi", resx]);
+
+      let ad = 0;
+      document.querySelectorAll("[name=a]:checked").forEach(c => {
+        const a = A[+c.value];
+        const v = a[2] === "min" ? a[1] * d * q : a[1] * q;
+        ad += v;
+        lines.push([a[0], v]);
+      });
+
+      const rvc = (rv - 2) * 50000;
+      if (rvc > 0) lines.push([`Revisi tambahan (${rv-2})`, rvc]);
+      let sub = base + resx + ad + rvc;
+      const sp = sub * (s[1] - 1);
+      if (sp > 0) lines.push([`Biaya ${s[0].toLowerCase()}`, sp]);
+      sub += sp;
+
+      const dc = d * q >= 10 ? sub * 0.1 : 0;
+      if (dc > 0) lines.push(["Diskon volume 10% (≥10 mnt)", -dc]);
+      const tot = sub - dc;
+      const days = s[3] + (d*q > 20 ? 3 : d*q > 8 ? 1 : 0);
+
+      $("lines").innerHTML = lines.map(l =>
+        `<div class="line"><span>${l[0]}</span><span>${l[1]<0?"−":""}${rp(Math.abs(l[1]))}</span></div>`
+      ).join("");
+      $("tot").textContent = rp(tot);
+      $("tot2").textContent = rp(tot);
+      $("eta").textContent = "Estimasi selesai: ±" + days + (s[0] === "Kilat" && days === 1 ? " hari (24 jam)" : " hari kerja");
+      calc = { t:t[0], d, q, res:$("res").selectedOptions[0].text, rv, sp:s[0], tot, days };
+    }
+
+    document.querySelector("main").addEventListener("input", hit);
+    hit();
+    $("seeSum").onclick = () => $("sum").scrollIntoView({ behavior:"smooth", block:"start" });
+    let activeRequestId = null;
+    let pendingOrder = null;
+    let submitTimeout = null;
+
+    function orderRequestId() {
+      return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+    }
+
+    function makeOrderPayload(orderCode) {
+      return {
+        orderCode,
+        name: $("nm").value.trim(),
+        whatsapp: $("wa").value.replace(/\D/g, ""),
+        email: $("em").value.trim(),
+        footageLink: $("lk").value.trim(),
+        notes: $("nt").value.trim(),
+        type: T[+document.querySelector("[name=t]:checked").value][0],
+        durationMinutes: +$("dur").value,
+        quantity: +$("qty").value,
+        resolution: $("res").selectedOptions[0].text,
+        revisions: +$("rev").value,
+        addons: [...document.querySelectorAll("[name=a]:checked")].map(c => A[+c.value][0]),
+        speed: S[+document.querySelector("[name=s]:checked").value][0]
+      };
+    }
+
+    function finishSubmission(response, payload) {
+      const e = $("err");
+      clearTimeout(submitTimeout);
+      submitTimeout = null;
+      activeRequestId = null;
+      $("go").disabled = false;
+      if (!response.ok) {
+        e.style.color = "var(--danger)";
+        e.textContent = response.error || "Pesanan belum tersimpan. Silakan coba lagi.";
+        $("go").textContent = "Coba kirim lagi";
+        return;
+      }
+
+      pendingOrder = null;
+      e.textContent = "";
+      $("rcp").textContent =
+        `Kode: ${payload.orderCode}\nNama: ${payload.name}\nJenis: ${payload.type}\nDurasi: ${payload.durationMinutes} mnt × ${payload.quantity} video\nResolusi: ${payload.resolution}\nRevisi: ${payload.revisions}x\nTambahan: ${payload.addons.join(", ") || "-"}\nKecepatan: ${payload.speed}\nEstimasi: ±${response.days} hari\nTOTAL: ${rp(response.total)}\nDP 50%: ${rp(response.total/2)}`;
+      $("done").style.display = "block";
+      $("go").disabled = true;
+      $("go").textContent = "Pesanan terkirim";
+      $("done").scrollIntoView({ behavior:"smooth", block:"nearest" });
+    }
+
+    window.addEventListener("message", event => {
+      if (event.source !== $("sheetsFrame").contentWindow) return;
+      const response = event.data;
+      if (!response || typeof response !== "object" || response.requestId !== activeRequestId) return;
+      const payload = pendingOrder.payload;
+      finishSubmission(response, payload);
+    });
+
+    $("go").onclick = () => {
+      const nm = $("nm").value.trim();
+      const wa = $("wa").value.replace(/\D/g, "");
+      const em = $("em").value.trim();
+      const qty = +$("qty").value;
+      const revisions = +$("rev").value;
+      const e = $("err");
+      if (!nm) { e.textContent = "Isi nama Anda."; return; }
+      if (wa.length < 9 || wa.length > 15) { e.textContent = "Nomor WhatsApp belum valid."; return; }
+      if (em && !/^\S+@\S+\.\S+$/.test(em)) { e.textContent = "Format email belum benar."; return; }
+      if (!Number.isInteger(qty) || qty < 1 || qty > 50) { e.textContent = "Jumlah video harus antara 1 dan 50."; return; }
+      if (!Number.isInteger(revisions) || revisions < 2 || revisions > 10) { e.textContent = "Jumlah revisi harus antara 2 dan 10."; return; }
+      if (!SHEETS_ENDPOINT || SHEETS_ENDPOINT === "REPLACE_WITH_DEPLOYED_APPS_SCRIPT_URL") {
+        e.textContent = "Integrasi Google Sheets belum dikonfigurasi. Hubungi pengelola situs.";
+        return;
+      }
+      e.textContent = "";
+
+      const payloadKey = JSON.stringify(makeOrderPayload(""));
+      if (!pendingOrder || pendingOrder.payloadKey !== payloadKey) {
+        const kode = "DLK-" + Date.now().toString(36).toUpperCase().slice(-6);
+        pendingOrder = {
+          requestId: orderRequestId(),
+          payload: makeOrderPayload(kode),
+          payloadKey
+        };
+      }
+      const payload = pendingOrder.payload;
+      const payloadText = JSON.stringify(payload);
+      activeRequestId = pendingOrder.requestId;
+      $("go").disabled = true;
+      $("go").textContent = "Mengirim pesanan...";
+
+      const form = document.createElement("form");
+      form.method = "POST";
+      form.action = SHEETS_ENDPOINT;
+      form.target = "sheetsFrame";
+      form.hidden = true;
+      [["payload", payloadText], ["requestId", activeRequestId], ["website", ""]].forEach(([name, value]) => {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = name;
+        input.value = value;
+        form.appendChild(input);
+      });
+      document.body.appendChild(form);
+      form.submit();
+      form.remove();
+
+      submitTimeout = setTimeout(() => {
+        if (activeRequestId !== pendingOrder.requestId) return;
+        activeRequestId = null;
+        $("go").disabled = false;
+        $("go").textContent = "Coba kirim lagi";
+        e.style.color = "var(--danger)";
+        e.textContent = "Konfirmasi belum diterima. Coba kirim lagi; pesanan yang sama tidak akan digandakan.";
+      }, 30000);
+    };
+  </script>
+</body>
+</html>
